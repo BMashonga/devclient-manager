@@ -32,18 +32,13 @@ export class UsersService {
       password: hashedPassword,
     });
 
-    const savedUser = await this.usersRepository.save(user);
-
-    const { password, ...safeUser } = savedUser;
-    return safeUser;
+    return this.usersRepository.save(user);
   }
 
   async findAll() {
-    const users = await this.usersRepository.find({
+    return this.usersRepository.find({
       order: { id: 'DESC' },
     });
-
-    return users.map(({ password, ...user }) => user);
   }
 
   async findOne(id: number) {
@@ -55,8 +50,7 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const { password, ...safeUser } = user;
-    return safeUser;
+    return user;
   }
 
   async findByEmail(email: string) {

@@ -1,5 +1,5 @@
-import { ValidationPipe } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
+import { NestFactory, Reflector } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
@@ -16,9 +16,11 @@ async function bootstrap() {
     }),
   );
 
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+
   const config = new DocumentBuilder()
-    .setTitle('DevClient Manager API')
-    .setDescription('The DevClient Manager API description')
+    .setTitle('DevClient Manager')
+    .setDescription('Internal API for managing developer clients and projects')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
